@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>SGG V4 - Gestão de Gado Bovino</title>
+
+  <meta name="theme-color" content="#1f7a3f" />
+  <meta name="description" content="Sistema de Gestão de Gado Bovino" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TELA DE LOGIN -->
+  <main id="loginScreen" class="login-screen">
+    <section class="login-card">
+      <div class="brand-login">
+        <div class="logo-mark">🐂</div>
+        <div>
+          <h1>SGG V4</h1>
+          <p>Sistema de Gestão de Gado Bovino</p>
+        </div>
+      </div>
+
+      <form id="loginForm" class="form">
+        <label>
+          E-mail
+          <input id="loginEmail" type="email" placeholder="Digite seu e-mail" required />
+        </label>
+
+        <label>
+          Senha
+          <div class="password-field">
+            <input id="loginPassword" type="password" placeholder="Digite sua senha" required />
+            <button type="button" id="togglePassword">👁️</button>
+          </div>
+        </label>
+
+        <button class="btn primary" type="submit">Entrar</button>
+        <button class="btn ghost" type="button" id="forgotPasswordBtn">Esqueci minha senha</button>
+
+        <p id="loginMessage" class="message"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- APLICATIVO -->
+  <main id="appScreen" class="app hidden">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">🐂</div>
+        <div>
+          <strong>SGG V4</strong>
+          <span>Agro Gestão</span>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <button class="menu-item active" data-page="dashboard">📊 Dashboard</button>
+        <button class="menu-item" data-page="fazendas">🌱 Fazendas</button>
+        <button class="menu-item" data-page="animais">🐄 Animais</button>
+        <button class="menu-item" data-page="saude">💉 Saúde</button>
+        <button class="menu-item" data-page="reproducao">🧬 Reprodução</button>
+        <button class="menu-item" data-page="estoque">📦 Estoque</button>
+        <button class="menu-item" data-page="financeiro">💰 Financeiro</button>
+        <button class="menu-item" data-page="funcionarios">👥 Funcionários</button>
+        <button class="menu-item" data-page="relatorios">📄 Relatórios</button>
+      </nav>
+
+      <button id="installBtn" class="btn install hidden">Instalar app</button>
+      <button id="logoutBtn" class="btn danger">Sair</button>
+    </aside>
+
+    <section class="content">
+      <header class="topbar">
+        <button id="mobileMenuBtn" class="mobile-menu">☰</button>
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <p id="farmName">Carregando fazenda...</p>
+        </div>
+        <div class="user-chip">
+          <span id="userName">Usuário</span>
+          <small id="userRole">---</small>
+        </div>
+      </header>
+
+      <section id="dashboardPage" class="page active">
+        <div class="cards-grid">
+          <article class="stat-card">
+            <span>🐄</span>
+            <div>
+              <strong id="totalAnimais">0</strong>
+              <p>Animais cadastrados</p>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span>💉</span>
+            <div>
+              <strong id="vacinasHoje">0</strong>
+              <p>Vacinas hoje</p>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span>⚠️</span>
+            <div>
+              <strong id="vacinasVencidas">0</strong>
+              <p>Vacinas vencidas</p>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span>💰</span>
+            <div>
+              <strong id="saldoFinanceiro">R$ 0,00</strong>
+              <p>Saldo financeiro</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="panel">
+          <h3>Resumo do sistema</h3>
+          <p>Use o menu lateral para gerenciar animais, vacinas, tratamentos, estoque, financeiro e funcionários.</p>
+        </div>
+      </section>
+
+      <section id="fazendasPage" class="page">
+        <div class="panel">
+          <div class="section-head">
+            <h3>Fazendas</h3>
+            <button class="btn primary" id="addFarmBtn">Nova fazenda</button>
+          </div>
+          <div id="farmsList" class="list"></div>
+        </div>
+      </section>
+
+      <section id="animaisPage" class="page">
+        <div class="panel">
+          <div class="section-head">
+            <h3>Cadastro de animais</h3>
+            <button class="btn primary" id="addAnimalBtn">Novo animal</button>
+          </div>
+
+          <input id="animalSearch" class="search" placeholder="Pesquisar por brinco, nome, raça ou tipo..." />
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Brinco</th>
+                  <th>Nome</th>
+                  <th>Tipo</th>
+                  <th>Raça</th>
+                  <th>Peso</th>
+                  <th>Sexo</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="animalsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="saudePage" class="page">
+        <div class="panel">
+          <div class="section-head">
+            <h3>Vacinas e tratamentos</h3>
+            <button class="btn primary" id="addVaccineBtn">Agendar vacina</button>
+          </div>
+          <div id="healthList" class="list"></div>
+        </div>
+      </section>
+
+      <section id="reproducaoPage" class="page">
+        <div class="panel">
+          <h3>Reprodução</h3>
+          <p>Controle de prenhez, lactação, cobertura e previsão de parto. Esta área já está preparada para expansão.</p>
+        </div>
+      </section>
+
+      <section id="estoquePage" class="page">
+        <div class="panel">
+          <div class="section-head">
+            <h3>Estoque</h3>
+            <button class="btn primary" id="addStockBtn">Novo item</button>
+          </div>
+          <div id="stockList" class="list"></div>
+        </div>
+      </section>
+
+      <section id="financeiroPage" class="page">
+        <div class="panel">
+          <div class="section-head">
+            <h3>Financeiro</h3>
+            <button class="btn primary" id="addFinanceBtn">Novo lançamento</button>
+          </div>
+          <div id="financeList" class="list"></div>
+        </div>
+      </section>
+
+      <section id="funcionariosPage" class="page">
+        <div class="panel">
+          <div class="section-head">
+            <h3>Funcionários e permissões</h3>
+            <button class="btn primary" id="addEmployeeBtn">Novo funcionário</button>
+          </div>
+          <div id="employeesList" class="list"></div>
+        </div>
+      </section>
+
+      <section id="relatoriosPage" class="page">
+        <div class="panel">
+          <h3>Relatórios</h3>
+          <div class="report-actions">
+            <button class="btn primary" id="printReportBtn">Imprimir / PDF</button>
+            <button class="btn secondary" id="exportCsvBtn">Exportar animais CSV</button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- MODAL GENÉRICO -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">Título</h3>
+        <button id="closeModalBtn">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

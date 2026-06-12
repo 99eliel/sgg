@@ -1,0 +1,24 @@
+{
+  "name": "SGG V4 - Gestão de Gado Bovino",
+  "short_name": "SGG V4",
+  "description": "Sistema de Gestão de Gado Bovino",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6faf6",
+  "theme_color": "#1f7a3f",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
